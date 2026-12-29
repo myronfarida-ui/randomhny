@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>New Year Gift Chain</title>
+<meta name="claude:search" content="A New Year gift exchange picker for kids. Type each name once, then draw one random chain showing who gives a gift to whom, with no one drawing themselves. Bright paper-chain style, English and Thai. Like Secret Santa.">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@300;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff6fb;--card:#fff;--ink:#35134a;--soft:#6d547c;--line:#e8cfe0;--a:#d92f6b;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#241033;--card:#351a48;--ink:#fdeefa;--soft:#c9aed8;--line:#57356d;--a:#ff6f9d;--on:#2a0b1b}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#241033;--card:#351a48;--ink:#fdeefa;--soft:#c9aed8;--line:#57356d;--a:#ff6f9d;--on:#2a0b1b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 1.05rem/1.5 Mitr,system-ui,sans-serif}
+main{max-width:34rem;margin:auto;padding:1.5rem 1rem 3rem}
+h1{font-weight:500;font-size:2.1rem;line-height:1.2;margin:0}
+p{color:var(--soft);margin:.4rem 0 1rem}
+form{display:flex;gap:.5rem}
+input,button{font:inherit;border-radius:2rem;border:2px solid var(--line);padding:.6rem 1rem;background:var(--card);color:var(--ink)}
+input{flex:1;min-width:0}
+button{cursor:pointer;font-weight:500}
+button.main{background:var(--a);border-color:var(--a);color:var(--on)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+ul,ol{list-style:none;padding:0;margin:1rem 0}
+#names{display:flex;flex-wrap:wrap;gap:.4rem}
+#names button{font-weight:300;padding:.25rem .8rem}
+.row{display:flex;flex-wrap:wrap;gap:.5rem}
+#chain li{background:var(--card);border:4px solid var(--c);border-radius:3rem;padding:.7rem 1.2rem;text-align:center;overflow-wrap:anywhere}
+#chain li+li{margin-top:-4px}
+#chain b{font-weight:500}
+#msg{color:var(--a);min-height:1.5rem;margin:.4rem 0}
+#stage{width:100%;max-width:100%;height:100%;max-height:100%;border:0;margin:0;padding:1.5rem;background:radial-gradient(circle,#5a1d78,#16051f 75%);color:#fff;text-align:center;overflow:hidden}
+#stage[open]{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1rem}
+#who,#got{font-weight:500;font-size:clamp(2rem,10vw,4.5rem);line-height:1.3;overflow-wrap:anywhere;max-width:100%}
+#got{color:#ffd34d;border:5px dashed #ffd34d;border-radius:2rem;padding:1rem 2rem;min-width:70%}
+#got.win{border-style:solid;background:#ffd34d;color:#35134a;animation:pop .6s}
+@keyframes pop{40%{transform:scale(1.2) rotate(-3deg)}}
+@media(prefers-reduced-motion:reduce){#got.win{animation:none}}
+.bit{position:absolute;top:-2rem;width:.7rem;height:1.2rem;pointer-events:none}
+body{color-scheme:dark;--card:#fff;--ink:#35134a;--soft:#ffe3f3;--line:#ffd34d;--a:#ff2e7e;--on:#fff;min-height:100vh;color:#fff;background:radial-gradient(#ffffff30 2px,transparent 3px) 0 0/46px 46px,radial-gradient(#ffd34d40 3px,transparent 4px) 23px 17px/71px 71px,linear-gradient(160deg,#2b0a57,#8a1466 55%,#d92f4f) fixed #5a1066}
+.lights{display:flex;justify-content:space-around;border-top:3px solid #0006}
+.lights i{width:14px;height:20px;border-radius:50%;background:var(--c,#ffd34d);box-shadow:0 0 16px 4px var(--c,#ffd34d);animation:blink 1.2s infinite alternate}
+.lights i:nth-child(3n){--c:#4be0b5;animation-delay:.4s}
+.lights i:nth-child(3n+2){--c:#ff6fae;animation-delay:.8s}
+@keyframes blink{to{opacity:.3}}
+.gift{font-size:5rem;text-align:center;line-height:1.2;animation:wiggle 2s infinite}
+@keyframes wiggle{10%,30%{transform:rotate(-12deg)}20%,40%{transform:rotate(12deg)}50%{transform:none}}
+h1{text-align:center;font-size:clamp(2.2rem,10vw,3.4rem);color:#ffd34d;text-shadow:0 4px 0 #b01668,0 8px 24px #0008}
+main p{text-align:center}
+input,button{color:var(--ink);border-width:3px;box-shadow:0 5px 0 #0005}
+button:active:enabled{transform:translateY(4px);box-shadow:0 1px 0 #0005}
+button.main{background:linear-gradient(#ff5d9e,#e01666);border-color:#ffd34d;color:#fff;font-size:1.2rem}
+.row{justify-content:center}
+#names{justify-content:center}
+#names li:nth-child(4n+1) button{background:#ffd34d}
+#names li:nth-child(4n+2) button{background:#8ff0d2}
+#names li:nth-child(4n+3) button{background:#ffb3d1}
+#names li:nth-child(4n) button{background:#c5d3ff}
+#chain li{color:var(--ink);border-width:6px;box-shadow:0 6px 16px #0006}
+#msg{color:#ffd34d;text-align:center;font-weight:500}
+#stage{color:#fff}
+#stage button{box-shadow:none}
+@media(prefers-reduced-motion:reduce){.lights i,.gift{animation:none}}
+</style>
+</head>
+<body>
+<div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<main>
+<div class="gift" aria-hidden="true">🎁</div>
+<h1>Happy New Year<br>Gift Chain</h1>
+<section id="setup">
+<p>เพิ่มชื่อเด็ก ๆ (อย่างน้อย 3 คน) Add each name once.</p>
+<form id="f">
+<input id="in" aria-label="Kid’s name" placeholder="ชื่อเด็ก / Kid’s name" autocomplete="off">
+<button class="main">Add</button>
+</form>
+<div id="msg" role="status"></div>
+<ul id="names"></ul>
+<div class="row">
+<button id="draw" class="main">Draw chain / สุ่ม</button>
+<button id="go">ไปหน้าลุ้น</button>
+<button id="clear">Clear all</button>
+</div>
+</section>
+<section id="play" hidden>
+<p>หน้าลุ้นของขวัญ 🎉</p>
+<div class="row">
+<button id="next" class="main">ลุ้นคนต่อไป! 🥁</button>
+<button id="all">Show all</button>
+<button id="back">กลับไปหน้าเพิ่มชื่อ</button>
+</div>
+<ol id="chain" aria-live="polite"></ol>
+</section>
+</main>
+<dialog id="stage" aria-label="Gift draw">
+<div id="who"></div>
+<div>🎁 ให้ของขวัญกับ… / gives a gift to…</div>
+<div id="got" aria-live="polite"></div>
+<button id="close">ปิด / Close</button>
+</dialog>
+<script>
+const $=id=>document.getElementById(id), KEY='gift-chain';
+let names=[],chain=[],shown=0;
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s){names=s.names;chain=s.chain;shown=s.shown}}catch(e){}
+const norm=s=>s.normalize('NFC').replace(/\s+/g,' ').trim().toLowerCase();
+function rand(n){const a=new Uint32Array(1),max=Math.floor(4294967296/n)*n;do crypto.getRandomValues(a);while(a[0]>=max);return a[0]%n}
+function el(tag,text){const e=document.createElement(tag);e.textContent=text;return e}
+function render(){
+  $('names').replaceChildren(...names.map((n,i)=>{
+    const li=document.createElement('li'),b=el('button',n+' ✕');
+    b.setAttribute('aria-label','Remove '+n);
+    b.onclick=()=>{names.splice(i,1);reset();$('msg').textContent='';render()};
+    li.append(b);return li}));
+  const colors=['#e0487f','#f0a51e','#21a98a','#7b61d9'];
+  $('chain').replaceChildren(...chain.slice(0,shown).map((n,i)=>{
+    const li=document.createElement('li');
+    li.style.setProperty('--c',colors[i%4]);
+    li.append(el('b',n),' gives to ',el('b',chain[(i+1)%chain.length]));
+    return li}));
+  $('draw').disabled=names.length<3;
+  $('draw').textContent=chain.length?'Draw again / สุ่มใหม่':'Draw chain / สุ่ม';
+  $('next').disabled=$('all').disabled=shown>=chain.length;
+  $('go').hidden=!chain.length;
+  try{localStorage.setItem(KEY,JSON.stringify({names,chain,shown}))}catch(e){}
+}
+function reset(){chain=[];shown=0}
+$('f').onsubmit=e=>{
+  e.preventDefault();
+  const dup=[];let added=0;
+  for(const raw of $('in').value.split(/[,\n]/)){
+    const n=raw.replace(/\s+/g,' ').trim();
+    if(!n)continue;
+    if(names.some(x=>norm(x)===norm(n)))dup.push(n);
+    else{names.push(n);added++}
+  }
+  if(added)reset();
+  $('msg').textContent=dup.length?'ชื่อซ้ำ! Already on the list: '+dup.join(', ')+'. Add a surname or number.':'';
+  $('in').value='';render();
+};
+$('draw').onclick=()=>{
+  chain=[...names];
+  for(let i=chain.length-1;i>0;i--){const j=rand(i+1);[chain[i],chain[j]]=[chain[j],chain[i]]}
+  shown=0;$('msg').textContent='';render();page(true);
+};
+let ac,timer;
+function beep(f,d=.08,t=0){
+  try{ac=ac||new AudioContext();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;
+  o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.2,s);g.gain.exponentialRampToValueAtTime(.001,s+d);
+  o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d)}catch(e){}
+}
+function party(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  for(let i=0;i<90;i++){
+    const b=el('i','');b.className='bit';b.style.left=rand(100)+'%';b.style.background=['#ff5d8f','#ffd34d','#4be0b5','#8fb4ff'][i%4];
+    $('stage').append(b);
+    b.animate([{transform:'none'},{transform:`translate(${rand(200)-100}px,110vh) rotate(${rand(1440)}deg)`}],{duration:1800+rand(1800),delay:rand(500),fill:'forwards'}).onfinish=()=>b.remove();
+  }
+}
+$('next').onclick=()=>{
+  const giver=chain[shown],real=chain[(shown+1)%chain.length],pool=chain.filter(n=>n!==giver);
+  let step=0;
+  $('who').textContent=giver;$('got').className='';$('stage').showModal();
+  (function spin(){
+    if(step<28){
+      $('got').textContent=pool[rand(pool.length)];beep(220+step*15);
+      step++;timer=setTimeout(spin,60+step*step*.45);
+    }else{
+      $('got').textContent='❓';
+      timer=setTimeout(()=>{
+        $('got').textContent=real;$('got').className='win';
+        [523,659,784,1047].forEach((f,i)=>beep(f,.4,i*.12));
+        party();shown++;render();
+      },900);
+    }
+  })();
+};
+$('close').onclick=()=>$('stage').close();
+$('stage').onclose=()=>{clearTimeout(timer);document.querySelectorAll('.bit').forEach(b=>b.remove())};
+$('all').onclick=()=>{shown=chain.length;render()};
+function page(play){$('setup').hidden=play;$('play').hidden=!play;scrollTo(0,0)}
+$('go').onclick=()=>page(true);
+$('back').onclick=()=>page(false);
+let armed;
+$('clear').onclick=()=>{
+  if(!armed){$('clear').textContent='Tap again to clear';armed=setTimeout(()=>{armed=0;$('clear').textContent='Clear all'},3000);return}
+  clearTimeout(armed);armed=0;$('clear').textContent='Clear all';names=[];reset();$('msg').textContent='';render();
+};
+render();
+</script>
+</body>
+</html>
